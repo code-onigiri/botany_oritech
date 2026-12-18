@@ -10,5 +10,5 @@
     { "item": "minecraft:redstone" },
     { "item": "botania:mana_powder" }
   ],
-  "result": { "item": "botany_oritech:uninfused_botany_addon" }
+  "result": { "id": "botany_oritech:uninfused_botany_addon" }
 }

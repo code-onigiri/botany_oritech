@@ -3,6 +3,7 @@ package dev.codeonigiri.botany_oritech;
 import dev.codeonigiri.botany_oritech.ConversionConfig.Rates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -10,24 +11,23 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
-import vazkii.botania.api.BotaniaForgeCapabilities;
-import vazkii.botania.api.mana.ManaPool;
-import vazkii.botania.api.mana.ManaReceiver;
-import vazkii.botania.api.mana.spark.ManaSpark;
-import vazkii.botania.api.mana.spark.SparkAttachable;
-import vazkii.botania.api.mana.spark.SparkHelper;
-import vazkii.botania.api.mana.spark.SparkUpgradeType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import rearth.oritech.api.energy.EnergyApi;
+import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.api.mana.ManaPool;
+import velrondevs.botania.api.mana.ManaReceiver;
+import velrondevs.botania.api.mana.spark.ManaSpark;
+import velrondevs.botania.api.mana.spark.SparkAttachable;
+import velrondevs.botania.api.mana.spark.SparkHelper;
+import velrondevs.botania.api.mana.spark.SparkUpgradeType;
 
 public final class ConversionBlockEntity extends BlockEntity implements ManaReceiver, SparkAttachable, IEnergyStorage {
     private final boolean converter;
     private int mana;
     private int energy;
     private int outputMode;
-    private LazyOptional<IEnergyStorage> port = LazyOptional.of(() -> this);
 
     ConversionBlockEntity(BlockPos pos, BlockState state) {
         super(BotanyOritech.CONVERSION_ENTITY.get(), pos, state);
@@ -49,33 +49,31 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt("ManaBuffer", mana);
         tag.putInt("EnergyBuffer", energy);
         tag.putInt("OutputMode", outputMode);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         // A reduced configured capacity must not delete previously stored resources.
         mana = Math.max(0, tag.getInt("ManaBuffer"));
         energy = Math.max(0, tag.getInt("EnergyBuffer"));
         outputMode = Math.max(0, Math.min(6, tag.getInt("OutputMode")));
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
-        if (capability == ForgeCapabilities.ENERGY || capability == BotaniaForgeCapabilities.MANA_RECEIVER
-                || capability == BotaniaForgeCapabilities.SPARK_ATTACHABLE && (side == null || side == Direction.UP)) {
-            return port.cast();
-        }
-        return super.getCapability(capability, side);
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BotanyOritech.CONVERSION_ENTITY.get(),
+                (machine, side) -> machine);
+        event.registerBlockEntity(BotaniaCapabilities.MANA_RECEIVER, BotanyOritech.CONVERSION_ENTITY.get(),
+                (machine, side) -> machine);
+        event.registerBlockEntity(BotaniaCapabilities.SPARK_ATTACHABLE, BotanyOritech.CONVERSION_ENTITY.get(),
+                (machine, side) -> side == null || side == Direction.UP ? machine : null);
     }
 
-    @Override public void invalidateCaps() { super.invalidateCaps(); port.invalidate(); }
-    @Override public void reviveCaps() { super.reviveCaps(); port = LazyOptional.of(() -> this); }
     @Override public boolean canExtract() { return converter; }
     @Override public boolean canReceive() { return !converter; }
     @Override public int getEnergyStored() { return energy; }
@@ -144,7 +142,7 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
             if (!machine.isFull() && level.getGameTime() % 10 == 0) machine.connectSparks();
         } else if (machine.mana > 0 || machine.energy >= rates.feIn()) {
             if (machine.isSparkOutput()) {
-                if (machine.connectSparks()) machine.infuse(rates);
+                machine.infuse(rates, machine.connectSparks());
             } else {
                 ManaPool target = machine.adjacentPool();
                 if (target != null && !target.isFull()) machine.fillPool(rates, target);
@@ -157,11 +155,11 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
         return level.hasChunkAt(target) && level.getBlockEntity(target) instanceof ManaPool pool ? pool : null;
     }
 
-    private boolean connectSparks() {
+    private long connectSparks() {
         var spark = getAttachedSpark();
-        if (spark == null || spark.getUpgrade() == SparkUpgradeType.ISOLATED) return false;
+        if (spark == null || spark.getUpgrade() == SparkUpgradeType.ISOLATED) return 0;
         var origin = spark.entity();
-        boolean connected = false;
+        long space = 0;
         for (var other : SparkHelper.getSparksAround(level, origin.getX(), origin.getY(), origin.getZ(), spark.getNetwork())) {
             if (other == spark || other.getUpgrade() != SparkUpgradeType.NONE
                     || !(other.getAttachedManaReceiver() instanceof ManaPool pool)) continue;
@@ -169,10 +167,10 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
                 other.registerTransfer(spark);
             } else if (!pool.isFull() && pool.getCurrentMana() < pool.getMaxMana()) {
                 spark.registerTransfer(other);
-                connected |= spark.getOutgoingTransfers().contains(other);
+                if (spark.getOutgoingTransfers().contains(other)) space += pool.getMaxMana() - pool.getCurrentMana();
             }
         }
-        return connected;
+        return space;
     }
 
     private void pushEnergy(Rates rates) {
@@ -182,16 +180,16 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
             if (!level.hasChunkAt(pos)) continue;
             var neighbor = level.getBlockEntity(pos);
             if (neighbor == null) continue;
-            var sink = neighbor.getCapability(ForgeCapabilities.ENERGY, side.getOpposite()).resolve().orElse(null);
-            if (sink == null || !sink.canReceive()) continue;
-            if (batches > 0 && sink.receiveEnergy(energy + batches * rates.feOut(), true) > energy) {
+            var sink = EnergyApi.BLOCK.find(level, pos, side.getOpposite());
+            if (sink == null || !sink.supportsInsertion()) continue;
+            if (batches > 0 && sink.insert(energy + batches * rates.feOut(), true) > energy) {
                 mana -= batches * rates.manaIn();
                 energy += batches * rates.feOut();
                 batches = 0;
                 setChanged();
             }
             if (energy > 0) {
-                int sent = sink.receiveEnergy(energy, false);
+                int sent = (int) sink.insert(energy, false);
                 if (sent > 0) {
                     energy -= sent;
                     setChanged();
@@ -201,8 +199,11 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
         }
     }
 
-    private void infuse(Rates rates) {
-        int batches = batches(energy, rates.feIn(), rates.manaBuffer() - mana, rates.manaOut(), rates.feRate());
+    private void infuse(Rates rates, long space) {
+        // Revived can wait 20 ticks between transfers. Count buffered mana against pending demand.
+        if (space <= mana) return;
+        int available = batches(energy, rates.feIn(), rates.manaBuffer() - mana, rates.manaOut(), rates.feRate());
+        int batches = (int) Math.min(available, Math.ceilDiv(space - mana, rates.manaOut()));
         if (batches == 0) return;
         energy -= batches * rates.feIn();
         mana += batches * rates.manaOut();
@@ -212,7 +213,7 @@ public final class ConversionBlockEntity extends BlockEntity implements ManaRece
     private void fillPool(Rates rates, ManaPool pool) {
         int space = pool.getMaxMana() - pool.getCurrentMana();
         if (space <= 0) return;
-        if (space > mana) infuse(rates);
+        infuse(rates, space);
         int sent = Math.min(mana, space);
         if (sent > 0) {
             pool.receiveMana(sent);

@@ -9,9 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.AttachFace;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import rearth.oritech.block.base.block.MultiblockMachine;
 import rearth.oritech.block.entity.processing.PoweredFurnaceBlockEntity;
 import rearth.oritech.block.blocks.addons.MachineAddonBlock;
@@ -22,7 +22,7 @@ import rearth.oritech.init.BlockContent;
 @PrefixGameTestTemplate(false)
 public final class AddonGameTests {
     private static Block addon(int tier) {
-        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation(BotanyOritech.ID, "botany_addon_" + tier));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(BotanyOritech.ID, "botany_addon_" + tier));
     }
 
     private static void attach(AssemblerBlockEntity machine, BlockPos root, int index, Block block) {
@@ -65,8 +65,8 @@ public final class AddonGameTests {
         attach(machine, root, 12, addon(4));
         machine.initAddons();
         expect(test, machine, 1 / 3.40f, base * 1.48f);
-        var saved = machine.saveWithoutMetadata();
-        machine.load(saved);
+        var saved = machine.saveWithoutMetadata(level.registryAccess());
+        machine.loadWithComponents(saved, level.registryAccess());
         expect(test, machine, 1 / 3.40f, base * 1.48f);
         machine.initAddons();
         expect(test, machine, 1 / 3.40f, base * 1.48f);

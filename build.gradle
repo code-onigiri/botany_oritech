@@ -1,31 +1,31 @@
 plugins {
-    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'net.neoforged.moddev' version '2.0.148'
 }
 
 group = 'dev.codeonigiri.botany_oritech'
 version = '0.2.0'
-base.archivesName = 'botany_oritech-forge-1.20.1'
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+base.archivesName = 'botany_oritech-neoforge-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-minecraft {
-    mappings channel: 'official', version: '1.20.1'
+neoForge {
+    version = '21.1.264'
     runs {
         client {
-            if (project.hasProperty('quickPlayServer')) args '--quickPlayMultiplayer', project.property('quickPlayServer')
+            client()
+            if (project.hasProperty('quickPlayServer')) programArguments.addAll '--quickPlayMultiplayer', project.property('quickPlayServer')
         }
-        server { args '--nogui' }
+        server {
+            server()
+            programArgument '--nogui'
+        }
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', 'botany_oritech'
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'botany_oritech'
         }
-        configureEach {
-            workingDirectory project.file("run/${name}")
-            args '--mixin.config', 'botany_oritech.mixins.json'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${project.buildDir}/createSrgToMcp/output.srg"
-            mods {
-                botany_oritech { source sourceSets.main }
-            }
-        }
+        configureEach { gameDirectory = file("run/${name}") }
+    }
+    mods {
+        botany_oritech { sourceSet sourceSets.main }
     }
 }
 
@@ -34,30 +34,26 @@ repositories {
         url = 'https://cursemaven.com/'
         content { includeGroup 'curse.maven' }
     }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
-    implementation fg.deobf('curse.maven:botania-225643:8901969') // 456
-    implementation fg.deobf('curse.maven:oritech-backported-1817588:10210002') // 1.2.13.6
-    implementation fg.deobf('curse.maven:architectury-419699:5137938') // 9.2.14
-    implementation fg.deobf('curse.maven:geckolib-388172:9842853') // 4.8.6
-    runtimeOnly fg.deobf('curse.maven:patchouli-306770:7731017') // 85
-    runtimeOnly fg.deobf('curse.maven:curios-309927:6418456') // 5.14.1
-    runtimeOnly fg.deobf('curse.maven:jei-238222:9882487') // 15.75.0.244
-    runtimeOnly fg.deobf('curse.maven:mezz-config-1689768:10304549') // 0.7.4
+    implementation 'curse.maven:botania-revived-1725641:10398469' // 3.0.8
+    implementation 'maven.modrinth:4sYI62kA:tFKESmg1' // Oritech 1.2.14
+    implementation 'maven.modrinth:lhGA9TYQ:xGfBrBzj' // Architectury 13.0.12
+    implementation 'maven.modrinth:8BmcQJ2H:k7D9pAsm' // GeckoLib 4.9.6
+    runtimeOnly 'maven.modrinth:b1ZV3DIJ:dJgL278E' // Athena 4.0.6
+    runtimeOnly 'maven.modrinth:nU0bVIaL:BIogJv2D' // Patchouli 93
+    runtimeOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl' // JEI 19.76.1.484
+    runtimeOnly 'maven.modrinth:7tEfOcA7:EhHegHg5' // MezzConfig 0.7.4
 }
 
 processResources {
     inputs.property 'version', project.version
-    filesMatching('META-INF/mods.toml') { expand version: project.version }
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
 }
-// Oritech Backported uses SRG injection targets without a refmap. Enable
-// Mixin's SRG-to-Mojmap remapper for those targets only in development.
-jar.exclude 'mixin.refmap.json', '**/OritechDevConfig.class', '**/*GameTests*.class', 'data/botany_oritech/structures/test_room.nbt'
-tasks.matching { it.name in ['runClient', 'runServer', 'runGameTestServer'] }.configureEach {
-    dependsOn 'createSrgToMcp'
-}
-jar.manifest.attributes 'MixinConfigs': 'botany_oritech.mixins.json'
-jar.finalizedBy 'reobfJar'
+jar.exclude '**/*GameTests*.class', 'data/botany_oritech/structure/test_room.nbt'
 tasks.withType(JavaExec).configureEach { standardInput = System.in }

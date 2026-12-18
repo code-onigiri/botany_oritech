@@ -13,5 +13,5 @@
     { "item": "botania:gaia_ingot" }
   ],
   "mana": 1000000,
-  "result": { "item": "botany_oritech:botany_addon_4" }
+  "result": { "id": "botany_oritech:botany_addon_4" }
 }

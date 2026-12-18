@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[47,)"
+loaderVersion="[4,)"
 license="All Rights Reserved"
 
 [[mods]]
@@ -12,28 +12,31 @@ description="Upgrade Oritech machines with Botania materials and convert mana to
 
 [[dependencies.botany_oritech]]
 modId="minecraft"
-mandatory=true
-versionRange="[1.20.1]"
+type="required"
+versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.botany_oritech]]
-modId="forge"
-mandatory=true
-versionRange="[47.4.28,48)"
+modId="neoforge"
+type="required"
+versionRange="[21.1.264,21.2)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.botany_oritech]]
 modId="botania"
-mandatory=true
-versionRange="[1.20.1-456-FORGE,)"
+type="required"
+versionRange="[3.0.8,4)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.botany_oritech]]
 modId="oritech"
-mandatory=true
-versionRange="[1.2.13.6-forge1.20.1,)"
+type="required"
+versionRange="[1.2.14,1.3)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="botany_oritech.mixins.json"

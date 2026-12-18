@@ -12,5 +12,5 @@
     { "item": "botania:dragonstone" }
   ],
   "mana": 32000,
-  "output": { "item": "botany_oritech:botany_addon_3" }
+  "output": { "id": "botany_oritech:botany_addon_3" }
 }

@@ -11,5 +11,5 @@
     { "item": "botania:rune_earth" }
   ],
   "mana": 16000,
-  "output": { "item": "botany_oritech:botany_addon_2" }
+  "output": { "id": "botany_oritech:botany_addon_2" }
 }

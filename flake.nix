@@ -1,5 +1,5 @@
 {
-  description = "Development environment for Botany Oritech (Forge 1.20.1)";
+  description = "Development environment for Botany Oritech (NeoForge 1.21.1)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -31,13 +31,13 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
-              jdk17
+              jdk21
               git
               xdotool
               xvfb-run
             ] ++ graphicsLibs;
 
-            JAVA_HOME = "${pkgs.jdk17}";
+            JAVA_HOME = "${pkgs.jdk21}";
 
             shellHook = ''
               # LWJGL/GLFW need libGLX plus Mesa's vendor libraries. On NixOS the

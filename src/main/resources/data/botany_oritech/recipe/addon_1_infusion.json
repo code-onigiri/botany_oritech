@@ -2,5 +2,5 @@
   "type": "botania:mana_infusion",
   "input": { "item": "botany_oritech:uninfused_botany_addon" },
   "mana": 5000,
-  "output": { "item": "botany_oritech:botany_addon_1" }
+  "output": { "id": "botany_oritech:botany_addon_1" }
 }

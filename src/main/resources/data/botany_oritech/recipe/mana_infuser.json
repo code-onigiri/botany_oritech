@@ -11,5 +11,5 @@
     { "item": "botania:dragonstone" }
   ],
   "mana": 750000,
-  "result": { "item": "botany_oritech:mana_infuser" }
+  "result": { "id": "botany_oritech:mana_infuser" }
 }

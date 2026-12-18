@@ -1,25 +1,25 @@
 package dev.codeonigiri.botany_oritech;
 
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
-@Mod.EventBusSubscriber(modid = BotanyOritech.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = BotanyOritech.ID)
 public final class ConversionConfig {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    private static final ForgeConfigSpec.IntValue MANA_IN = positive("manaPerConversion", 1000);
-    private static final ForgeConfigSpec.IntValue FE_OUT = positive("fePerConversion", 20000);
-    private static final ForgeConfigSpec.IntValue FE_IN = positive("infuserFePerConversion", 20000);
-    private static final ForgeConfigSpec.IntValue MANA_OUT = positive("infuserManaPerConversion", 800);
-    private static final ForgeConfigSpec.IntValue MANA_RATE = positive("maxManaPerTick", 1000);
-    private static final ForgeConfigSpec.IntValue FE_RATE = positive("maxFePerTick", 20000);
-    private static final ForgeConfigSpec.IntValue MANA_BUFFER = positive("manaBuffer", 10000);
-    private static final ForgeConfigSpec.IntValue FE_BUFFER = positive("feBuffer", 200000);
-    static final ForgeConfigSpec SPEC = BUILDER.build();
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final ModConfigSpec.IntValue MANA_IN = positive("manaPerConversion", 1000);
+    private static final ModConfigSpec.IntValue FE_OUT = positive("fePerConversion", 20000);
+    private static final ModConfigSpec.IntValue FE_IN = positive("infuserFePerConversion", 20000);
+    private static final ModConfigSpec.IntValue MANA_OUT = positive("infuserManaPerConversion", 800);
+    private static final ModConfigSpec.IntValue MANA_RATE = positive("maxManaPerTick", 1000);
+    private static final ModConfigSpec.IntValue FE_RATE = positive("maxFePerTick", 20000);
+    private static final ModConfigSpec.IntValue MANA_BUFFER = positive("manaBuffer", 10000);
+    private static final ModConfigSpec.IntValue FE_BUFFER = positive("feBuffer", 200000);
+    static final ModConfigSpec SPEC = BUILDER.build();
 
-    private static ForgeConfigSpec.IntValue positive(String key, int value) {
+    private static ModConfigSpec.IntValue positive(String key, int value) {
         return BUILDER.defineInRange("conversion." + key, value, 1, Integer.MAX_VALUE);
     }
 

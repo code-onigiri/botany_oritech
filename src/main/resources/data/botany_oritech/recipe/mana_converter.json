@@ -11,5 +11,5 @@
     { "item": "botania:rune_mana" }
   ],
   "mana": 24000,
-  "output": { "item": "botany_oritech:mana_converter" }
+  "output": { "id": "botany_oritech:mana_converter" }
 }

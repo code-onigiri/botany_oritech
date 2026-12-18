@@ -7,16 +7,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.init.BlockContent;
-import vazkii.botania.api.mana.spark.SparkAttachable;
-import vazkii.botania.api.mana.ManaPool;
-import vazkii.botania.common.block.BotaniaBlocks;
-import vazkii.botania.common.item.BotaniaItems;
-import vazkii.botania.common.item.ManaSparkItem;
+import velrondevs.botania.api.mana.spark.SparkAttachable;
+import velrondevs.botania.api.mana.ManaPool;
+import velrondevs.botania.registry.BotaniaBlocks;
+import velrondevs.botania.registry.BotaniaItems;
+import velrondevs.botania.common.item.ManaSparkItem;
 
 @GameTestHolder(BotanyOritech.ID)
 @PrefixGameTestTemplate(false)
@@ -87,18 +87,18 @@ public final class ConversionGameTests {
         // Botania initializes pool capacity on its first server tick.
         int mode = Direction.WEST.get3DDataValue() + 1;
         infuser.setOutputMode(mode);
-        var port = infuser.getCapability(ForgeCapabilities.ENERGY, Direction.EAST);
-        var fe = port.orElseThrow(IllegalStateException::new);
-        test.assertTrue(fe.receiveEnergy(19999, false) == 19999, "Split FE input rejected");
-        var saved = infuser.saveWithFullMetadata();
+        var port = test.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, infuser.getBlockPos(), Direction.EAST);
+        test.assertTrue(port != null, "Missing energy capability");
+        test.assertTrue(port.receiveEnergy(19999, false) == 19999, "Split FE input rejected");
+        var saved = infuser.saveWithFullMetadata(test.getLevel().registryAccess());
         test.getLevel().removeBlock(infuser.getBlockPos(), false);
         var restored = place(test, pos, BotanyOritech.INFUSER.get());
-        test.assertTrue(!port.isPresent() && restored.energy() == 0, "Broken machine retained energy");
-        restored.load(saved);
+        test.assertTrue(restored.energy() == 0, "Broken machine retained energy");
+        restored.loadWithComponents(saved, test.getLevel().registryAccess());
         test.assertTrue(restored.outputMode() == mode && restored.energy() == 19999, "Reload lost output or remainder");
         test.runAfterDelay(2, () -> {
             pool.receiveMana(pool.getMaxMana());
-            restored.getCapability(ForgeCapabilities.ENERGY).orElseThrow(IllegalStateException::new).receiveEnergy(1, false);
+            test.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, restored.getBlockPos(), null).receiveEnergy(1, false);
         });
         test.runAfterDelay(4, () -> {
             test.assertTrue(restored.energy() == 20000 && restored.mana() == 0, "Full pool consumed FE");
@@ -115,7 +115,7 @@ public final class ConversionGameTests {
         test.setBlock(pos.east(4), BotaniaBlocks.manaPool);
         var pool = (ManaPool) test.getBlockEntity(pos.east(4));
         spark(test, pos.east(4));
-        var fe = infuser.getCapability(ForgeCapabilities.ENERGY).orElseThrow(IllegalStateException::new);
+        var fe = test.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, infuser.getBlockPos(), null);
         fe.receiveEnergy(20000, false);
         test.runAfterDelay(4, () -> {
             test.assertTrue(infuser.energy() == 20000 && pool.getCurrentMana() == 0, "Disconnected Spark consumed FE");
@@ -146,12 +146,15 @@ public final class ConversionGameTests {
             pool.receiveMana(pool.getMaxMana() - 300);
             target.setNetwork(DyeColor.BLUE);
         });
-        test.runAfterDelay(10, () -> {
-            test.assertTrue(pool.isFull() && infuser.energy() == 20000 && infuser.mana() == 500, "Partial delivery lost mana");
+        // Allow one complete Revived Spark batch after each network change.
+        test.runAfterDelay(26, () -> {
+            test.assertTrue(pool.isFull() && infuser.energy() == 20000 && infuser.mana() == 500,
+                    "Partial delivery: pool " + pool.getCurrentMana() + "/" + pool.getMaxMana()
+                            + ", Infuser " + infuser.energy() + " FE, " + infuser.mana() + " mana");
             infuser.setOutputMode(Direction.NORTH.get3DDataValue() + 1);
             pool.receiveMana(-1000);
         });
-        test.runAfterDelay(14, () -> {
+        test.runAfterDelay(48, () -> {
             test.assertTrue(infuser.mana() == 500 && infuser.energy() == 20000 && !source.getOutgoingTransfers().contains(target),
                     "Spark output continued after changing mode");
             infuser.setOutputMode(0);
