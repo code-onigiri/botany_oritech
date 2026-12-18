@@ -1,0 +1,15 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    { "item": "oritech:machine_extender" },
+    { "item": "oritech:plastic_sheet" },
+    { "item": "oritech:plastic_sheet" },
+    { "item": "oritech:capacitor_addon_extender" },
+    { "item": "botania:manasteel_ingot" },
+    { "item": "botania:manasteel_ingot" },
+    { "item": "botania:mana_pearl" },
+    { "item": "botania:rune_mana" }
+  ],
+  "mana": 24000,
+  "output": { "item": "botany_oritech:mana_converter" }
+}

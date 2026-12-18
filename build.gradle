@@ -1,0 +1,63 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'dev.codeonigiri.botany_oritech'
+version = '0.2.0'
+base.archivesName = 'botany_oritech-forge-1.20.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            if (project.hasProperty('quickPlayServer')) args '--quickPlayMultiplayer', project.property('quickPlayServer')
+        }
+        server { args '--nogui' }
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'botany_oritech'
+        }
+        configureEach {
+            workingDirectory project.file("run/${name}")
+            args '--mixin.config', 'botany_oritech.mixins.json'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${project.buildDir}/createSrgToMcp/output.srg"
+            mods {
+                botany_oritech { source sourceSets.main }
+            }
+        }
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://cursemaven.com/'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    implementation fg.deobf('curse.maven:botania-225643:8901969') // 456
+    implementation fg.deobf('curse.maven:oritech-backported-1817588:10210002') // 1.2.13.6
+    implementation fg.deobf('curse.maven:architectury-419699:5137938') // 9.2.14
+    implementation fg.deobf('curse.maven:geckolib-388172:9842853') // 4.8.6
+    runtimeOnly fg.deobf('curse.maven:patchouli-306770:7731017') // 85
+    runtimeOnly fg.deobf('curse.maven:curios-309927:6418456') // 5.14.1
+    runtimeOnly fg.deobf('curse.maven:jei-238222:9882487') // 15.75.0.244
+    runtimeOnly fg.deobf('curse.maven:mezz-config-1689768:10304549') // 0.7.4
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand version: project.version }
+}
+// Oritech Backported uses SRG injection targets without a refmap. Enable
+// Mixin's SRG-to-Mojmap remapper for those targets only in development.
+jar.exclude 'mixin.refmap.json', '**/OritechDevConfig.class', '**/*GameTests*.class', 'data/botany_oritech/structures/test_room.nbt'
+tasks.matching { it.name in ['runClient', 'runServer', 'runGameTestServer'] }.configureEach {
+    dependsOn 'createSrgToMcp'
+}
+jar.manifest.attributes 'MixinConfigs': 'botany_oritech.mixins.json'
+jar.finalizedBy 'reobfJar'
+tasks.withType(JavaExec).configureEach { standardInput = System.in }

@@ -1,0 +1,16 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    { "item": "botany_oritech:botany_addon_2" },
+    { "item": "oritech:machine_speed_addon" },
+    { "item": "oritech:biosteel_ingot" },
+    { "item": "oritech:biosteel_ingot" },
+    { "item": "botania:elementium_ingot" },
+    { "item": "botania:elementium_ingot" },
+    { "item": "botania:pixie_dust" },
+    { "item": "botania:pixie_dust" },
+    { "item": "botania:dragonstone" }
+  ],
+  "mana": 32000,
+  "output": { "item": "botany_oritech:botany_addon_3" }
+}

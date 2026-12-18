@@ -1,0 +1,6 @@
+{
+  "parent": "botany_oritech:block/botany_addon_3",
+  "textures": {
+    "board": "botany_oritech:block/board_on"
+  }
+}

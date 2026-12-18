@@ -1,0 +1,21 @@
+{
+  "block.botany_oritech.botany_addon_1": "Botany Addon I",
+  "block.botany_oritech.botany_addon_2": "Botany Addon II",
+  "block.botany_oritech.botany_addon_3": "Botany Addon III",
+  "block.botany_oritech.botany_addon_4": "Botany Addon IV",
+  "tooltip.botany_oritech.botany_addon_speed": "Processing speed: +%s%%",
+  "tooltip.botany_oritech.botany_addon_energy": "Energy use: +%s%%",
+  "block.botany_oritech.mana_converter": "Mana Converter",
+  "block.botany_oritech.mana_infuser": "Mana Infuser",
+  "item.botany_oritech.uninfused_botany_addon": "Uninfused Botany Addon",
+  "menu.botany_oritech.mana_infuser": "Mana Infuser",
+  "gui.botany_oritech.output": "Output: %s",
+  "gui.botany_oritech.spark": "Spark",
+  "gui.botany_oritech.down": "Down",
+  "gui.botany_oritech.up": "Up",
+  "gui.botany_oritech.north": "North",
+  "gui.botany_oritech.south": "South",
+  "gui.botany_oritech.west": "West",
+  "gui.botany_oritech.east": "East",
+  "gui.botany_oritech.stored": "%1$s mana / %2$s FE"
+}

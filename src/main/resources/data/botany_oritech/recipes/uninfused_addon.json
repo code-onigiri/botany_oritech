@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "oritech:machine_speed_addon" },
+    { "item": "oritech:plastic_sheet" },
+    { "item": "oritech:plastic_sheet" },
+    { "item": "botania:livingwood_log" },
+    { "item": "botania:livingwood_log" },
+    { "item": "minecraft:redstone" },
+    { "item": "minecraft:redstone" },
+    { "item": "botania:mana_powder" }
+  ],
+  "result": { "item": "botany_oritech:uninfused_botany_addon" }
+}

@@ -1,0 +1,13 @@
+.gradle/
+build/
+run/
+.logs/
+.worktrees/
+Botany-Oritech.md
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+result
+src/generated/resources/.cache/

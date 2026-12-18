@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="botany_oritech"
+version="${version}"
+displayName="Botany Oritech"
+authors="codeonigiri"
+logoFile="botany_oritech.png"
+description="Upgrade Oritech machines with Botania materials and convert mana to FE or back using Sparks."
+
+[[dependencies.botany_oritech]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.botany_oritech]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.28,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.botany_oritech]]
+modId="botania"
+mandatory=true
+versionRange="[1.20.1-456-FORGE,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.botany_oritech]]
+modId="oritech"
+mandatory=true
+versionRange="[1.2.13.6-forge1.20.1,)"
+ordering="AFTER"
+side="BOTH"

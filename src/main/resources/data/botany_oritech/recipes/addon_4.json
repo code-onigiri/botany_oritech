@@ -1,0 +1,17 @@
+{
+  "type": "botania:terra_plate",
+  "ingredients": [
+    { "item": "botany_oritech:botany_addon_3" },
+    { "item": "oritech:machine_speed_addon" },
+    { "item": "oritech:biosteel_block" },
+    { "item": "oritech:machine_extender" },
+    { "item": "oritech:machine_extender" },
+    { "item": "botania:terrasteel_ingot" },
+    { "item": "botania:terrasteel_ingot" },
+    { "item": "botania:dragonstone" },
+    { "item": "botania:dragonstone" },
+    { "item": "botania:gaia_ingot" }
+  ],
+  "mana": 1000000,
+  "result": { "item": "botany_oritech:botany_addon_4" }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    { "item": "botany_oritech:botany_addon_1" },
+    { "item": "oritech:machine_speed_addon" },
+    { "item": "oritech:machine_extender" },
+    { "item": "botania:manasteel_ingot" },
+    { "item": "botania:manasteel_ingot" },
+    { "item": "botania:mana_pearl" },
+    { "item": "botania:rune_mana" },
+    { "item": "botania:rune_earth" }
+  ],
+  "mana": 16000,
+  "output": { "item": "botany_oritech:botany_addon_2" }
+}

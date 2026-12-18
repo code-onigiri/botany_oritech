@@ -1,0 +1,15 @@
+{
+  "type": "botania:terra_plate",
+  "ingredients": [
+    { "item": "botany_oritech:mana_converter" },
+    { "item": "oritech:biosteel_ingot" },
+    { "item": "oritech:biosteel_ingot" },
+    { "item": "oritech:machine_extender" },
+    { "item": "botania:elementium_ingot" },
+    { "item": "botania:elementium_ingot" },
+    { "item": "botania:terrasteel_ingot" },
+    { "item": "botania:dragonstone" }
+  ],
+  "mana": 750000,
+  "result": { "item": "botany_oritech:mana_infuser" }
+}
