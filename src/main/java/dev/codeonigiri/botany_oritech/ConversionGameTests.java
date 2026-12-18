@@ -32,6 +32,23 @@ public final class ConversionGameTests {
     }
 
     @GameTest(template = "test_room")
+    public static void cycleOutput(GameTestHelper test) {
+        var pos = new BlockPos(2, 2, 4);
+        var infuser = place(test, pos, BotanyOritech.INFUSER.get());
+        var player = test.makeMockPlayer();
+        for (int mode = 1; mode <= 7; mode++) {
+            test.useBlock(pos, player);
+            test.assertTrue(infuser.outputMode() == mode % 7, "Wrong forward output");
+        }
+        player.setShiftKeyDown(true);
+        for (int mode = 6; mode >= 0; mode--) {
+            test.useBlock(pos, player);
+            test.assertTrue(infuser.outputMode() == mode, "Wrong reverse output");
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = "test_room")
     public static void conversionLimits(GameTestHelper test) {
         test.assertTrue(ConversionBlockEntity.batches(2500, 1000, 40000, 20000, 2000) == 2, "Two full batches");
         test.assertTrue(ConversionBlockEntity.batches(2500, 1000, 39999, 20000, 2000) == 1, "Output overflow");

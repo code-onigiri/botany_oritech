@@ -1,7 +1,5 @@
 package dev.codeonigiri.botany_oritech;
 
-import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -22,7 +20,6 @@ public final class BotanyOritech {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, ID);
 
     static final RegistryObject<Block> CONVERTER = BLOCKS.register("mana_converter", ConversionBlock::new);
     static final RegistryObject<Block> INFUSER = BLOCKS.register("mana_infuser", ConversionBlock::new);
@@ -32,8 +29,6 @@ public final class BotanyOritech {
                     .map(RegistryObject::get).filter(BotanyAddonBlock.class::isInstance).toArray(Block[]::new)).build(null));
     static final RegistryObject<BlockEntityType<ConversionBlockEntity>> CONVERSION_ENTITY = ENTITIES.register("conversion",
             () -> BlockEntityType.Builder.of(ConversionBlockEntity::new, CONVERTER.get(), INFUSER.get()).build(null));
-    static final RegistryObject<MenuType<InfuserMenu>> INFUSER_MENU = MENUS.register("mana_infuser",
-            () -> new MenuType<>((id, inventory) -> new InfuserMenu(id, null), FeatureFlags.DEFAULT_FLAGS));
 
     public BotanyOritech(FMLJavaModLoadingContext context) {
         for (int tier = 1; tier <= 4; tier++) {
@@ -48,7 +43,6 @@ public final class BotanyOritech {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
-        MENUS.register(bus);
         bus.addListener(this::creativeTab);
         context.registerConfig(ModConfig.Type.SERVER, ConversionConfig.SPEC);
     }

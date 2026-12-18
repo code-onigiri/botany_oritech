@@ -8,7 +8,6 @@
   "block.botany_oritech.mana_converter": "Mana Converter",
   "block.botany_oritech.mana_infuser": "Mana Infuser",
   "item.botany_oritech.uninfused_botany_addon": "Uninfused Botany Addon",
-  "menu.botany_oritech.mana_infuser": "Mana Infuser",
   "gui.botany_oritech.output": "Output: %s",
   "gui.botany_oritech.spark": "Spark",
   "gui.botany_oritech.down": "Down",
