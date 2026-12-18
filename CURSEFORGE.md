@@ -20,6 +20,13 @@ Install on both client and server. Back up your world before testing a beta. Thi
 - Optional: [JEI](https://www.curseforge.com/minecraft/mc-mods/jei).
 - Changelog: Adds four Botany Addon tiers, Mana Converter, Mana Infuser, configurable conversion rates and limits, and English and Japanese translations.
 
+## File: Botany Oritech 0.2.0 — NeoForge 1.21.1 (Beta)
+
+- File: `botany_oritech-neoforge-1.21.1-0.2.0.jar` · Java 21 · NeoForge 21.1.264
+- Required relations: [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived/files/10398469) and [Oritech](https://www.curseforge.com/minecraft/mc-mods/oritech/files/9872030). Install Patchouli 93, Architectury API, GeckoLib and Athena as well.
+- Optional: [JEI](https://www.curseforge.com/minecraft/mc-mods/jei).
+- Changelog: Ports the four upgrades and both conversion machines to NeoForge. Uses Botania Revived instead of official Botania, and official Oritech instead of Backported. Do not mix jars from different Minecraft versions.
+
 ## Project settings
 
 Minecraft Mods · Technology / Magic · All Rights Reserved · Logo: `src/main/resources/botany_oritech.png`. Use the summary and description above for the project page; set dependencies on each file separately.
