@@ -4,7 +4,12 @@
 
 ## Description
 
-Start by crafting an Uninfused Botany Addon and dropping it into a Mana Pool. Upgrade it through the Runic Altar and Terrestrial Agglomeration Plate. JEI shows the ingredients for each step.
+Botania supplies the crafting stations, mana and Sparks. Oritech machines accept Botany Addons alongside their regular upgrades, and energy cables carry FE between the factory and the two conversion machines. JEI is optional and shows the recipes.
+
+- **Forge 1.20.1:** Botania + Oritech Backported
+- **NeoForge 1.21.1:** Botania Revived + Oritech
+
+Start by crafting an Uninfused Botany Addon and dropping it into a Mana Pool. Upgrade it through the Runic Altar and Terrestrial Agglomeration Plate.
 
 Attach up to 12 Botany Addons to an Oritech processing machine. Mix tiers I–IV with ordinary Oritech addons. Each tier adds 5% processing speed and 1% power draw per tick. For example, a tier IV addon gives 20% more speed for 4% more FE per tick.
 
@@ -29,4 +34,4 @@ Install on both client and server. Back up your world before testing a beta. Thi
 
 ## Project settings
 
-Minecraft Mods · Technology / Magic · All Rights Reserved · Logo: `src/main/resources/botany_oritech.png`. Use the summary and description above for the project page; set dependencies on each file separately.
+Minecraft Mods · Technology / Magic · MIT License · Logo: `src/main/resources/botany_oritech.png`. Use the summary and description above for the project page; set dependencies on each file separately.
