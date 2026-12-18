@@ -9,7 +9,7 @@ Start by crafting an Uninfused Botany Addon and dropping it into a Mana Pool. Up
 Attach up to 12 Botany Addons to an Oritech processing machine. Mix tiers I–IV with ordinary Oritech addons. Each tier adds 5% processing speed and 1% power draw per tick. For example, a tier IV addon gives 20% more speed for 4% more FE per tick.
 
 - **Mana Converter:** put matching Sparks on a Mana Pool and the Converter, then connect an energy cable. By default, 1,000 mana produces 20,000 FE.
-- **Mana Infuser:** connect power and right-click with an empty hand. Choose Spark output or a side facing an adjacent pool. By default, 20,000 FE produces 800 mana. For Spark output, use two ordinary Sparks of the same color within 12 blocks.
+- **Mana Infuser:** connect power and right-click with an empty hand to cycle through Spark → Down → Up → North → South → West → East. Shift-right-click to go backwards. The action bar shows the selected output, stored mana and FE. Place a pool on the chosen side, or use two ordinary Sparks of the same color within 12 blocks for Spark output. By default, 20,000 FE produces 800 mana.
 
 Install on both client and server. Back up your world before testing a beta. This is an independent addon, not an official release by either mod team.
 

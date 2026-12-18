@@ -8,7 +8,6 @@
   "block.botany_oritech.mana_converter": "マナ変換器",
   "block.botany_oritech.mana_infuser": "マナ注入器",
   "item.botany_oritech.uninfused_botany_addon": "未注入のボタニーアドオン",
-  "menu.botany_oritech.mana_infuser": "マナ注入器",
   "gui.botany_oritech.output": "出力: %s",
   "gui.botany_oritech.spark": "スパーク",
   "gui.botany_oritech.down": "下",

@@ -2,9 +2,9 @@ package dev.codeonigiri.botany_oritech;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -51,12 +51,15 @@ final class ConversionBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof ConversionBlockEntity machine) {
+            var message = Component.translatable("gui.botany_oritech.stored", machine.mana(), machine.energy());
             if (state.is(BotanyOritech.INFUSER.get())) {
-                player.openMenu(new SimpleMenuProvider((id, inventory, user) -> new InfuserMenu(id, machine),
-                        Component.translatable("menu.botany_oritech.mana_infuser")));
-            } else {
-                player.displayClientMessage(Component.translatable("gui.botany_oritech.stored", machine.mana(), machine.energy()), true);
+                int mode = Math.floorMod(machine.outputMode() + (player.isShiftKeyDown() ? -1 : 1), 7);
+                machine.setOutputMode(mode);
+                String output = mode == 0 ? "spark" : Direction.from3DDataValue(mode - 1).getName();
+                message = Component.translatable("gui.botany_oritech.output", Component.translatable("gui.botany_oritech." + output))
+                        .append(" | ").append(message);
             }
+            player.displayClientMessage(message, true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
